@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # Exact npm, the same in ci.yml and release.yml; bump them together.
+      - run: npm install -g npm@11.21.3
+      # No dependency install scripts, as in release.yml (see the comment there).
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      # Runs the tests with coverage; fails below the thresholds in vitest.config.mts.
+      - run: npm run test:coverage
+      - run: npm run build
+      # publint + attw on the packed tarball, then a Next.js fixture app built against it.
+      - run: npm run check:package

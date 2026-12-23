@@ -1,0 +1,59 @@
+version: 2
+updates:
+  # Workflow actions (actions/checkout, lychee-action, ...).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "chore"
+    # Wait a week before proposing a new version, so a malicious release is likely
+    # pulled first. Security updates are exempt. A run skips versions released in the
+    # previous 7 days; with the monthly schedule they come in the next month's run.
+    cooldown:
+      default-days: 7
+
+  # npm: one grouped PR per month for minor and patch updates. Major versions
+  # (the framework, ESLint, TypeScript) arrive as their own PRs, to review one by one.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "chore"
+    # Wait a week before proposing a new version, so a malicious release is likely
+    # pulled first. Security updates are exempt. A run skips versions released in the
+    # previous 7 days; with the monthly schedule they come in the next month's run.
+    cooldown:
+      default-days: 7
+    # @types/node follows the Node major in .nvmrc; bump them together.
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+
+  # The fixture app that `check:package` builds against the packed package.
+  - package-ecosystem: npm
+    directory: /fixtures/next-app
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "chore"
+    # Wait a week before proposing a new version, so a malicious release is likely
+    # pulled first. Security updates are exempt. A run skips versions released in the
+    # previous 7 days; with the monthly schedule they come in the next month's run.
+    cooldown:
+      default-days: 7
+    # @types/node follows the Node major in .nvmrc; bump them together.
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch

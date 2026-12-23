@@ -1,0 +1,74 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  # Every check runs here, with read-only permissions: lint, type check and tests run
+  # third-party tools, and check:package installs and builds the fixture app. None of
+  # them may see the release job's tokens.
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # Exact npm, the same in ci.yml and release.yml; bump them together.
+      - run: npm install -g npm@11.21.3
+      # No dependency install scripts (see the release job).
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test:coverage
+      # Blocks publishing if the packed package is broken (exports, types, bundles).
+      - run: npm run check:package
+
+  # Only versions, builds and publishes; skipped if any check above fails.
+  release:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # commit the version bump and push tags
+      pull-requests: write # open the "Version Packages" PR
+      id-token: write # npm trusted publishing (OIDC)
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or newer.
+      # Exact npm, the same in ci.yml and release.yml; bump them together.
+      - run: npm install -g npm@11.21.3
+      # --ignore-scripts: this job holds id-token and contents: write, so no dependency's
+      # install script may run here. Only esbuild and fsevents (macOS only) declare one,
+      # and neither is needed: esbuild's binary comes as an optional @esbuild/<platform>
+      # package (if it went missing, the build would fail).
+      - run: npm ci --ignore-scripts
+      # With pending changesets: opens or updates the "Version Packages" PR.
+      # After that PR is merged: publishes the new version to npm and tags it.
+      # The build happens during publishing, through the prepack script.
+      - uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          # v2 only reads the token from this input, not from the GITHUB_TOKEN env var.
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          version-script: npx changeset version
+          publish-script: npm run release
+          pr-title: "Version Packages"
+          commit-message: "Version Packages"
+          create-github-releases: true
