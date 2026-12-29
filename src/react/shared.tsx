@@ -9,14 +9,26 @@ export const C = SIZE / 2;
 export const R_OUTER = 192;
 export const R_SIGNS = 162; // inner edge of the zodiac ring
 
+const TEXT = "var(--astrology-text, currentColor)";
+
+/**
+ * A default colour for text. No single colour reads well on both light and dark pages, so a fifth of the
+ * page's own text colour is mixed in, which darkens it on one and lightens it on the other: at least 4.5:1
+ * on white and near-black. A browser without `color-mix()` inherits the svg's fill, the text colour.
+ */
+const forText = (variable: string, colour: string) => `var(${variable}, color-mix(in srgb, ${colour} 80%, ${TEXT}))`;
+
 /**
  * Colours, each a CSS variable with a fallback. They are set as SVG attributes rather than `style`, so
  * a strict Content-Security-Policy doesn't block them.
  */
 export const PAINT = {
-  text: "var(--astrology-text, currentColor)",
-  muted: "var(--astrology-muted, #7f7f7f)",
+  text: TEXT,
+  muted: forText("--astrology-muted", "#7f7f7f"),
+  /** Lines and tints. */
   accent: "var(--astrology-accent, #6b8790)",
+  /** The same colour as text: the outer chart's glyphs. */
+  accentText: forText("--astrology-accent", "#6b8790"),
   surface: "var(--astrology-surface, Canvas)",
 } as const;
 
@@ -29,11 +41,11 @@ export const ASPECT_PAINT: Record<AspectType, string> = {
 };
 
 /** Fire, earth, air, water. */
-const ELEMENT_PAINT = [
-  "var(--astrology-fire, #c9622f)",
-  "var(--astrology-earth, #788c3c)",
-  "var(--astrology-air, #7488a0)",
-  "var(--astrology-water, #4a82ba)",
+export const ELEMENT_PAINT = [
+  forText("--astrology-fire", "#c9622f"),
+  forText("--astrology-earth", "#788c3c"),
+  forText("--astrology-air", "#7488a0"),
+  forText("--astrology-water", "#4a82ba"),
 ];
 
 /** What every wheel takes: a text alternative and anything else an `<svg>` does. */
@@ -91,7 +103,6 @@ export function ZodiacRing({ point, line }: Projection) {
               dominantBaseline="central"
               fontSize={15}
               fill={ELEMENT_PAINT[i % 4]}
-              fillOpacity={0.85}
             >
               {SIGN_SYMBOLS[sign]}
             </text>

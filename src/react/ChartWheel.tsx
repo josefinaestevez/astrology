@@ -74,6 +74,7 @@ export function ChartWheel({
       viewBox={`${-PADDING} ${-PADDING} ${SIZE + 2 * PADDING} ${SIZE + 2 * PADDING}`}
       role="img"
       aria-label={label}
+      fill={PAINT.text}
       {...svg}
     >
       <ZodiacRing point={point} line={line} />

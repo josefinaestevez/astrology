@@ -56,7 +56,7 @@ import { ChartWheel } from "@josefinaestevez/astrology/react";
 
 `BiWheel` draws two charts on one wheel (`inner`, `outer` and the `aspects` between them), for transits, solar returns and synastry. Both render on the server, take any `<svg>` attribute (`className`, `width`…), and need a `label`. To a screen reader the wheel is one image, so give the positions as text too.
 
-They fit light and dark pages. Set CSS variables to change the colours:
+They fit light and dark pages: the default text colours mix in your page's own, so they have at least 4.5:1 contrast on white and on near-black. Set CSS variables to change the colours:
 
 | Variable                                                                  | Default        | Used for                                                                                    |
 | ------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------- |

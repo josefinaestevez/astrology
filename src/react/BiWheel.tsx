@@ -96,6 +96,7 @@ export function BiWheel({
       viewBox={`${-PADDING} ${-PADDING} ${SIZE + 2 * PADDING} ${SIZE + 2 * PADDING}`}
       role="img"
       aria-label={label}
+      fill={PAINT.text}
       {...svg}
     >
       <ZodiacRing point={point} line={line} />
@@ -203,7 +204,7 @@ function Ring({
   point: ReturnType<typeof wheelProjection>["point"];
   line: ReturnType<typeof wheelProjection>["line"];
 }) {
-  const fill = outer ? PAINT.accent : PAINT.text;
+  const fill = outer ? PAINT.accentText : PAINT.text;
   return (
     <g>
       {bodies.map((body, i) => {
@@ -211,7 +212,11 @@ function Ring({
         const leader = { ...point(body.longitude, edge - 5), to: point(glyphs[i], radius + 10) };
         return (
           <g key={body.key}>
-            <line {...line(body.longitude, edge - 5, edge)} stroke={fill} strokeOpacity={outer ? 1 : 0.8} />
+            <line
+              {...line(body.longitude, edge - 5, edge)}
+              stroke={outer ? PAINT.accent : PAINT.text}
+              strokeOpacity={outer ? 1 : 0.8}
+            />
             <line
               x1={leader.x}
               y1={leader.y}
