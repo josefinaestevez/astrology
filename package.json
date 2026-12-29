@@ -1,6 +1,6 @@
 {
   "name": "@josefinaestevez/astrology",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Birth charts, transits, solar returns, synastry and composite charts in TypeScript, with React SVG chart wheels. MIT, no Swiss Ephemeris.",
   "keywords": [
     "astrology",
