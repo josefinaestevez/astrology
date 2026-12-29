@@ -14,9 +14,7 @@ export {
   chartRuler,
   hemispheres,
   stelliums,
-  HEMISPHERE_EMPHASIS,
   MODERN_RULERS,
-  STELLIUM_SIZE,
   TRADITIONAL_RULERS,
   type BigThree,
   type ChartRuler,
@@ -46,37 +44,19 @@ export { dignities, EXALTATIONS, type Dignity, type DignityKind } from "./dignit
 export {
   aspectPatterns,
   keyAspects,
-  natalAspectScore,
   patternApproximate,
   patternPlanets,
   KEY_ASPECTS,
-  PATTERN_ORB,
   type AspectPattern,
   type AspectPatternType,
   type PatternShared,
 } from "./aspect-patterns.js";
-export {
-  angleContactWeight,
-  aspectWeight,
-  isGenerational,
-  ANGLE_WEIGHT,
-  ASPECT_WEIGHTS,
-  HEAVY,
-  MAX_ASPECT_WEIGHT,
-  PLANET_WEIGHTS,
-} from "./aspect-weight.js";
+export { angleContactWeight, aspectWeight, isGenerational, HEAVY } from "./aspect-weight.js";
 export { dependsOnBirthTime } from "./time-sensitive.js";
 
 // Transits
-export { findTransitAspect, getTransits } from "./transits.js";
-export {
-  rankTransits,
-  transitIntensity,
-  transitOrb,
-  transitScore,
-  INTENSITY_SCORES,
-  TRANSIT_PLANET_WEIGHTS,
-} from "./transit-rank.js";
+export { getTransits } from "./transits.js";
+export { rankTransits, transitIntensity, transitOrb } from "./transit-rank.js";
 export { nextToTurnExact } from "./next-exact.js";
 
 // Solar return, synastry and composite
@@ -93,21 +73,13 @@ export { compositeChart, nearMidpoint, QUADRANT_SYSTEMS } from "./composite.js";
 export {
   angleContactOrb,
   findAngleContacts,
-  CHART_ANGLES,
   type AngleAspectType,
   type AngleContact,
   type ChartAngle,
 } from "./angle-contacts.js";
 
 // Positions, dates and formatting
-export {
-  buildBirthDate,
-  isRetrograde,
-  longitudeToPosition,
-  planetLongitude,
-  NATAL_PLANETS,
-  TRANSIT_PLANETS,
-} from "./ephemeris.js";
+export { buildBirthDate, isRetrograde, longitudeToPosition, planetLongitude } from "./ephemeris.js";
 export { zonedTimeToUtc } from "./timezone.js";
 export { forwardArc, houseOf, normalizeDegrees } from "./angles.js";
 export { formatDegree, formatOrb, toZodiacDegree, type ZodiacDegree } from "./format.js";

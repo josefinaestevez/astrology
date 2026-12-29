@@ -34,7 +34,7 @@ import { NODE_ORB } from "./orbs.js";
 export { findNatalAspect, findNatalAspects, isRetrograde };
 
 /** Every body in the chart, Sun to Pluto. */
-export const CHART_PLANETS: Planet[] = TRANSIT_PLANETS;
+export const CHART_PLANETS: readonly Planet[] = TRANSIT_PLANETS;
 
 /** Planets within NODE_ORB of either node, tightest first. */
 export function findNodeContacts(planets: { planet: Planet; longitude: number }[], north: number): NodeContact[] {
@@ -52,7 +52,7 @@ export function findNodeContacts(planets: { planet: Planet; longitude: number }[
           id: `${planet}-conjunction-${node}`,
           planet,
           node,
-          orb: Math.round(orb * 10) / 10,
+          orb,
         });
       }
     }

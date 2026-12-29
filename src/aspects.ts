@@ -25,7 +25,7 @@ export function findNatalAspect(
   for (const [type, angle] of Object.entries(NATAL_ASPECT_ANGLES) as [AspectType, number][]) {
     const orb = Math.abs(diff - angle);
     if (orb <= orbFor(type, a.planet, b.planet)) {
-      return { type, orb: Math.round(orb * 10) / 10 };
+      return { type, orb };
     }
   }
   return null;

@@ -26,10 +26,10 @@ export const PLANET_TO_BODY: Record<Planet, Astronomy.Body> = {
 };
 
 // Planets to calculate natal positions for (traditional + modern personal planets)
-export const NATAL_PLANETS: Planet[] = ["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn"];
+export const NATAL_PLANETS: readonly Planet[] = ["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn"];
 
 // All planets to use as transiting (includes outer/generational planets)
-export const TRANSIT_PLANETS: Planet[] = [
+export const TRANSIT_PLANETS: readonly Planet[] = [
   "Sun",
   "Moon",
   "Mercury",

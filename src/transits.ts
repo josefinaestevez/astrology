@@ -31,7 +31,7 @@ export function findTransitAspect(lon1: number, lon2: number, planet: Planet = "
   for (const [type, angle] of Object.entries(NATAL_ASPECT_ANGLES) as [AspectType, number][]) {
     const orb = Math.abs(diff - angle);
     if (orb <= transitOrb(planet, type)) {
-      return { type, orb: Math.round(orb * 10) / 10 };
+      return { type, orb };
     }
   }
   return null;
@@ -46,7 +46,7 @@ export function getTransits(birthData: BirthData, now: Date = new Date()): Trans
   const birthDate = buildBirthDate(birthData);
 
   // Natal and current (transiting) positions, each marked retrograde or not
-  const positionsAt = (planets: Planet[], date: Date): PlanetPosition[] =>
+  const positionsAt = (planets: readonly Planet[], date: Date): PlanetPosition[] =>
     planets.map((planet) => ({
       ...longitudeToPosition(planet, getEclipticLongitude(PLANET_TO_BODY[planet], date)),
       retrograde: isRetrograde(planet, date),

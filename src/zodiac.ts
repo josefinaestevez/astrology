@@ -2,7 +2,7 @@ import type { ZodiacSign } from "./types.js";
 import { normalizeDegrees } from "./angles.js";
 
 /** The twelve signs in zodiacal order, each spanning 30° from 0° Aries. Client-safe. */
-export const ZODIAC_SIGNS: ZodiacSign[] = [
+export const ZODIAC_SIGNS: readonly ZodiacSign[] = [
   "Aries",
   "Taurus",
   "Gemini",
