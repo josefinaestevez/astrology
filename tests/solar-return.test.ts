@@ -82,6 +82,13 @@ describe("computeSolarReturn", () => {
     expect(result.chart.houses).toBeUndefined();
   });
 
+  it("rejects a place that isn't on Earth, with or without a birth time", () => {
+    for (const birthTime of ["08:15", undefined]) {
+      expect(() => computeSolarReturn({ ...birth, birthTime }, 2026, { lat: 999, lon: 0 })).toThrow(RangeError);
+      expect(() => computeSolarReturn({ ...birth, birthTime }, 2026, { lat: NaN, lon: 0 })).toThrow(RangeError);
+    }
+  });
+
   it("flags a return from a birth with no time as approximate, with no angles or houses even with a place", () => {
     const result = computeSolarReturn({ ...birth, birthTime: undefined }, 2026, { lat: 40.4168, lon: -3.7038 });
     expect(result.approximate).toBe(true);

@@ -9,6 +9,7 @@ import type { BirthData, CrossAspect, NatalChart, Planet, SolarReturnComparison 
 import { PLANET_TO_BODY, buildBirthDate, getEclipticLongitude } from "./ephemeris.js";
 import { findNatalAspect } from "./aspects.js";
 import { castChart, computeNatalChart } from "./chart.js";
+import { assertPlace } from "./houses.js";
 import { comparisonOrb } from "./orbs.js";
 
 const DAY_MS = 86_400_000;
@@ -72,6 +73,8 @@ export function computeSolarReturn(
   year: number,
   place: { lat: number; lon: number } | null
 ): SolarReturn {
+  // Checked here too, since a place isn't used without a birth time.
+  if (place) assertPlace(place.lat, place.lon);
   const moment = solarReturnMoment(buildBirthDate(birthData), year);
   return {
     year,
