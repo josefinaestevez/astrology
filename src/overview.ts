@@ -4,11 +4,7 @@
  * so it runs in the browser from a ChartView and saved readings get it too.
  */
 import type { ChartView, Planet, ZodiacSign } from "./types.js";
-import { toZodiacDegree } from "./format.js";
-import { ZODIAC_SIGNS } from "./zodiac.js";
-
-/** The sign as shown: toZodiacDegree rounds to the arcminute first. */
-const signAt = (longitude: number): ZodiacSign => toZodiacDegree(longitude).sign;
+import { signOf, ZODIAC_SIGNS } from "./zodiac.js";
 
 export interface BigThree {
   sun: ZodiacSign;
@@ -18,15 +14,15 @@ export interface BigThree {
 }
 
 export function bigThree(chart: ChartView): BigThree {
-  const signOf = (planet: Planet) => {
+  const signOfPlanet = (planet: Planet) => {
     const position = chart.planets.find((p) => p.planet === planet);
     if (!position) throw new Error(`The chart has no ${planet}`);
-    return signAt(position.longitude);
+    return signOf(position.longitude);
   };
   return {
-    sun: signOf("Sun"),
-    moon: signOf("Moon"),
-    ...(chart.birthTimeKnown && chart.angles && { ascendant: signAt(chart.angles.ascendant) }),
+    sun: signOfPlanet("Sun"),
+    moon: signOfPlanet("Moon"),
+    ...(chart.birthTimeKnown && chart.angles && { ascendant: signOf(chart.angles.ascendant) }),
   };
 }
 
@@ -77,7 +73,7 @@ export function chartRuler(chart: ChartView): ChartRuler | null {
     if (!position) throw new Error(`The chart has no ${planet}`);
     return {
       planet,
-      sign: signAt(position.longitude),
+      sign: signOf(position.longitude),
       ...(position.house !== undefined && { house: position.house }),
     };
   };
@@ -103,7 +99,7 @@ export function stelliums(chart: ChartView): Stellium[] {
   const bySign = new Map<ZodiacSign, Planet[]>();
   const byHouse = new Map<number, Planet[]>();
   for (const { planet, longitude, house } of chart.planets) {
-    const sign = signAt(longitude);
+    const sign = signOf(longitude);
     bySign.set(sign, [...(bySign.get(sign) ?? []), planet]);
     if (house !== undefined) byHouse.set(house, [...(byHouse.get(house) ?? []), planet]);
   }

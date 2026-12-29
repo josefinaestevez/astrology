@@ -1,4 +1,5 @@
 import type { ZodiacSign } from "./types.js";
+import { normalizeDegrees } from "./angles.js";
 
 /** The twelve signs in zodiacal order, each spanning 30° from 0° Aries. Client-safe. */
 export const ZODIAC_SIGNS: ZodiacSign[] = [
@@ -15,3 +16,6 @@ export const ZODIAC_SIGNS: ZodiacSign[] = [
   "Aquarius",
   "Pisces",
 ];
+
+/** The sign a longitude is in. Never rounded: 29°59′59″ Pisces is still Pisces. */
+export const signOf = (longitude: number): ZodiacSign => ZODIAC_SIGNS[Math.floor(normalizeDegrees(longitude) / 30)];

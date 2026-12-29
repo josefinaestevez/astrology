@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { chartBalance } from "../src/balance.js";
+import { castChart } from "../src/chart.js";
 import { bigThree, chartRuler, hemispheres, MODERN_RULERS, stelliums, TRADITIONAL_RULERS } from "../src/overview.js";
+import { chartView, DEFAULT_SETTINGS } from "../src/view.js";
 import { ZODIAC_SIGNS } from "../src/zodiac.js";
 import type { ChartView, Planet } from "../src/types.js";
 
@@ -37,6 +39,12 @@ function chart(longitudes: number[], options: { ascendant?: number; houses?: num
 const longitudes = [5, 95, 40, 41, 42, 130, 160, 250, 280, 310];
 
 describe("bigThree", () => {
+  it("agrees with the planet's own sign just before the Sun changes sign", () => {
+    const view = chartView(castChart(new Date("1990-03-20T21:12:00Z"), null, true), DEFAULT_SETTINGS);
+    expect(view.planets[0].sign).toBe("Pisces");
+    expect(bigThree(view).sun).toBe("Pisces");
+  });
+
   it("gives the Sun, Moon and Ascendant signs", () => {
     expect(bigThree(chart(longitudes, { ascendant: 200 }))).toEqual({
       sun: "Aries",

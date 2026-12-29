@@ -4,8 +4,7 @@
  * so it runs in the browser from a ChartView and saved readings get it too.
  */
 import type { ChartView, Planet, ZodiacSign } from "./types.js";
-import { toZodiacDegree } from "./format.js";
-import { ZODIAC_SIGNS } from "./zodiac.js";
+import { signOf, ZODIAC_SIGNS } from "./zodiac.js";
 
 export type Element = "fire" | "earth" | "air" | "water";
 export type Modality = "cardinal" | "fixed" | "mutable";
@@ -16,9 +15,6 @@ export const MODALITIES: readonly Modality[] = ["cardinal", "fixed", "mutable"];
 /** Aries is fire, Taurus earth… repeating every four signs; Aries cardinal, Taurus fixed… every three. */
 export const signElement = (sign: ZodiacSign): Element => ELEMENTS[ZODIAC_SIGNS.indexOf(sign) % 4];
 export const signModality = (sign: ZodiacSign): Modality => MODALITIES[ZODIAC_SIGNS.indexOf(sign) % 3];
-
-/** The sign as shown: toZodiacDegree rounds to the arcminute first. */
-const signAt = (longitude: number): ZodiacSign => toZodiacDegree(longitude).sign;
 
 /** What each body counts for. */
 export const BALANCE_WEIGHTS = { luminary: 2, ascendant: 2, planet: 1 } as const;
@@ -46,8 +42,8 @@ export function chartBalance(chart: ChartView): Balance {
     balance.modalities[signModality(sign)] += weight;
     balance.total += weight;
   };
-  for (const { planet, longitude } of chart.planets) add(signAt(longitude), weightOf(planet));
-  if (chart.birthTimeKnown && chart.angles) add(signAt(chart.angles.ascendant), BALANCE_WEIGHTS.ascendant);
+  for (const { planet, longitude } of chart.planets) add(signOf(longitude), weightOf(planet));
+  if (chart.birthTimeKnown && chart.angles) add(signOf(chart.angles.ascendant), BALANCE_WEIGHTS.ascendant);
   return balance;
 }
 

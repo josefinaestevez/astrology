@@ -25,7 +25,10 @@ function signedDifference(to: number, from: number): number {
   return diff === -180 ? 180 : diff;
 }
 
-/** The moment in `year` when the Sun is at its natal longitude, starting from the birthday. Throws if it doesn't settle. */
+/**
+ * The moment the Sun is back at its natal longitude, nearest the birthday in `year`. It can be a day either
+ * side of the birthday, so for one around New Year it may fall just outside `year`. Throws if it doesn't settle.
+ */
 export function solarReturnMoment(birthMoment: Date, year: number): Date {
   const target = sunLongitude(birthMoment);
   const guess = new Date(birthMoment);
@@ -40,12 +43,13 @@ export function solarReturnMoment(birthMoment: Date, year: number): Date {
 }
 
 /**
- * The year of the solar return that began the current solar year: this year's if the birthday
- * has passed, otherwise last year's.
+ * The year (as solarReturnMoment takes it) of the latest solar return that has happened: usually this
+ * year's if the birthday has passed, otherwise last year's. The years either side count too: the
+ * return of a birthday on 1 January can come on 31 December, and the other way round.
  */
 export function currentSolarReturnYear(birthMoment: Date, now: Date = new Date()): number {
   const year = now.getUTCFullYear();
-  return solarReturnMoment(birthMoment, year) <= now ? year : year - 1;
+  return [year + 1, year, year - 1].find((candidate) => solarReturnMoment(birthMoment, candidate) <= now) ?? year - 2;
 }
 
 export interface SolarReturn {
@@ -60,7 +64,8 @@ export interface SolarReturn {
 
 /**
  * The solar return for `year`, cast for `place` (where the person is on their birthday; usually
- * the birthplace or where they live). Without a place the chart has planets but no angles or houses.
+ * the birthplace or where they live). Without a place, or without a birth time, the chart has planets but no
+ * angles or houses: the moment is then up to half a day off, and the Ascendant goes all the way round in a day.
  */
 export function computeSolarReturn(
   birthData: BirthData,
@@ -71,7 +76,7 @@ export function computeSolarReturn(
   return {
     year,
     moment: moment.toISOString(),
-    chart: castChart(moment, place, Boolean(birthData.birthTime)),
+    chart: castChart(moment, birthData.birthTime ? place : null, Boolean(birthData.birthTime)),
     approximate: !birthData.birthTime,
   };
 }

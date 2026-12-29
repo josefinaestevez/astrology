@@ -41,6 +41,20 @@ describe("currentSolarReturnYear", () => {
     expect(currentSolarReturnYear(born, new Date("2026-12-09T12:00:00Z"))).toBe(2026);
     expect(currentSolarReturnYear(born, new Date("2026-03-01T12:00:00Z"))).toBe(2025);
   });
+
+  it("counts a return that comes just before New Year for a birthday on 1 January", () => {
+    const newYear = buildBirthDate({ birthDate: "1990-01-01", birthTime: "00:30", timezone: "UTC" });
+    expect(solarReturnMoment(newYear, 1993).toISOString()).toMatch(/^1992-12-31T17:51/);
+    expect(currentSolarReturnYear(newYear, new Date("1992-12-31T17:00:00Z"))).toBe(1992);
+    expect(currentSolarReturnYear(newYear, new Date("1992-12-31T18:51:00Z"))).toBe(1993);
+  });
+
+  it("is never a return that is still ahead, for a birthday on 31 December", () => {
+    const newYearsEve = buildBirthDate({ birthDate: "1990-12-31", birthTime: "23:30", timezone: "UTC" });
+    expect(solarReturnMoment(newYearsEve, 1991).toISOString()).toMatch(/^1992-01-01T05:15/);
+    expect(currentSolarReturnYear(newYearsEve, new Date("1992-01-01T04:15:00Z"))).toBe(1990);
+    expect(currentSolarReturnYear(newYearsEve, new Date("1992-01-01T06:00:00Z"))).toBe(1991);
+  });
 });
 
 describe("computeSolarReturn", () => {
@@ -62,9 +76,17 @@ describe("computeSolarReturn", () => {
     expect(a.chart.angles?.ascendant).not.toBe(b.chart.angles?.ascendant);
   });
 
-  it("flags a return from a birth with no time as approximate, and omits houses with no place", () => {
-    const result = computeSolarReturn({ ...birth, birthTime: undefined }, 2026, null);
+  it("omits angles and houses with no place", () => {
+    const result = computeSolarReturn(birth, 2026, null);
+    expect(result.chart.angles).toBeUndefined();
+    expect(result.chart.houses).toBeUndefined();
+  });
+
+  it("flags a return from a birth with no time as approximate, with no angles or houses even with a place", () => {
+    const result = computeSolarReturn({ ...birth, birthTime: undefined }, 2026, { lat: 40.4168, lon: -3.7038 });
     expect(result.approximate).toBe(true);
+    expect(result.chart.birthTimeKnown).toBe(false);
+    expect(result.chart.angles).toBeUndefined();
     expect(result.chart.houses).toBeUndefined();
   });
 });
