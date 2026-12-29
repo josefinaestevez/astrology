@@ -47,7 +47,7 @@ export function findAngleContacts(
       const diff = separation(longitude, angles[angle]);
       for (const [type, target] of Object.entries(ANGLE_ASPECT_ANGLES) as [AngleAspectType, number][]) {
         const orb = Math.abs(diff - target);
-        if (orb <= orbFor(planet)) contacts.push({ planet, angle, aspect: { type, orb: Math.round(orb * 10) / 10 } });
+        if (orb <= orbFor(planet)) contacts.push({ planet, angle, aspect: { type, orb } });
       }
     }
   }

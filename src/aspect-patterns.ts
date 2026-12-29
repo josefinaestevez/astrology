@@ -174,6 +174,12 @@ function totalOrb(group: Planet[], found: Map<string, { orb: number }>, pair: (a
 }
 
 /**
+ * Totals this close are a tie. The geometry often makes them equal, and then float noise must not pick the
+ * pattern: a composite would change with whose chart comes first.
+ */
+const SAME_ORB = 1e-9;
+
+/**
  * One shape listed once: when two patterns of a type differ only by one planet, and those two planets are
  * conjunct (two planets at one corner), only the tighter is kept. Such a pair always plays the same role
  * in both, since a planet can't be square and opposite the same planet.
@@ -195,7 +201,7 @@ function withoutRepeats(
       if (i === j || !sameShape(pattern, other)) return true;
       const [mine, theirs] = [orbOf(patternPlanets(pattern)), orbOf(patternPlanets(other))];
       // Keep the tighter; on a tie, the one found first.
-      return mine < theirs || (mine === theirs && i < j);
+      return Math.abs(mine - theirs) < SAME_ORB ? i < j : mine < theirs;
     })
   );
 }

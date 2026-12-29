@@ -48,7 +48,8 @@ export interface PlanetPosition {
 // An aspect between two planetary positions
 export interface Aspect {
   type: AspectType;
-  orb: number; // degrees from exact
+  /** Degrees from exact, not rounded: show it with formatOrb. */
+  orb: number;
 }
 
 // A single transit: transiting planet aspecting a natal planet

@@ -9,8 +9,15 @@ import { houseOf } from "./angles.js";
 
 export const DEFAULT_SETTINGS: ChartSettings = { houseSystem: "placidus", nodeType: "true" };
 
-export const HOUSE_SYSTEM_IDS: HouseSystem[] = ["placidus", "koch", "whole-sign", "equal", "porphyry", "regiomontanus"];
-export const NODE_TYPES: NodeType[] = ["true", "mean"];
+export const HOUSE_SYSTEM_IDS: readonly HouseSystem[] = [
+  "placidus",
+  "koch",
+  "whole-sign",
+  "equal",
+  "porphyry",
+  "regiomontanus",
+];
+export const NODE_TYPES: readonly NodeType[] = ["true", "mean"];
 
 /**
  * Reads settings from untrusted input. A missing value takes the default; a

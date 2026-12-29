@@ -80,7 +80,7 @@ The signs and planets are text characters, so they use the page's font. Not ever
 | What stands out                                                             | `keyAspects`, `aspectPatterns` (T-square, grand trine, grand cross), `stelliums`, `hemispheres`, `chartRuler`, `chartBalance` |
 | A planet's dignities in a sign                                              | `dignities(planet, sign)`                                                                                                     |
 | A chart for any moment and place                                            | `castChart(date, place, timeKnown)`                                                                                           |
-| Glyphs and degrees as text                                                  | `PLANET_SYMBOLS`, `SIGN_SYMBOLS`, `toZodiacDegree`, `formatDegree`                                                            |
+| Glyphs and degrees as text                                                  | `PLANET_SYMBOLS`, `SIGN_SYMBOLS`, `toZodiacDegree`, `formatDegree`, `formatOrb`                                               |
 
 House systems: Placidus, Koch, Whole Sign, Equal, Porphyry and Regiomontanus. Placidus and Koch don't exist near the poles; there the chart uses Whole Sign and says so (`houses.fallback`).
 
