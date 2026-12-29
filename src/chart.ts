@@ -25,6 +25,7 @@ import {
   isRetrograde,
   longitudeToPosition,
 } from "./ephemeris.js";
+import { assertDate } from "./checks.js";
 import { computeAnglesAndHouses, normalizeDegrees } from "./houses.js";
 import { northNode } from "./nodes.js";
 import { findNatalAspect, findNatalAspects } from "./aspects.js";
@@ -74,7 +75,7 @@ function nodeLongitudes(type: NodeType, date: Date, planets: { planet: Planet; l
  * this way, so the two agree.
  */
 export function castChart(moment: Date, place: { lat: number; lon: number } | null, timeKnown: boolean): NatalChart {
-  if (Number.isNaN(moment.getTime())) throw new RangeError("moment is not a valid date");
+  assertDate(moment, "moment");
   const frame = place ? computeAnglesAndHouses(moment, place.lat, place.lon) : null;
 
   const planets: NatalPlanet[] = CHART_PLANETS.map((planet) => ({

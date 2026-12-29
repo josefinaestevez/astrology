@@ -8,8 +8,8 @@
 import type { BirthData, CrossAspect, NatalChart, Planet, SolarReturnComparison } from "./types.js";
 import { PLANET_TO_BODY, buildBirthDate, getEclipticLongitude } from "./ephemeris.js";
 import { findNatalAspect } from "./aspects.js";
+import { assertDate, assertPlace } from "./checks.js";
 import { castChart, computeNatalChart } from "./chart.js";
-import { assertPlace } from "./houses.js";
 import { comparisonOrb } from "./orbs.js";
 
 const DAY_MS = 86_400_000;
@@ -31,6 +31,8 @@ function signedDifference(to: number, from: number): number {
  * side of the birthday, so for one around New Year it may fall just outside `year`. Throws if it doesn't settle.
  */
 export function solarReturnMoment(birthMoment: Date, year: number): Date {
+  assertDate(birthMoment, "birthMoment");
+  if (!Number.isInteger(year)) throw new RangeError(`year must be a whole number: ${year}`);
   const target = sunLongitude(birthMoment);
   const guess = new Date(birthMoment);
   guess.setUTCFullYear(year);
@@ -49,6 +51,7 @@ export function solarReturnMoment(birthMoment: Date, year: number): Date {
  * return of a birthday on 1 January can come on 31 December, and the other way round.
  */
 export function currentSolarReturnYear(birthMoment: Date, now: Date = new Date()): number {
+  assertDate(now, "now");
   const year = now.getUTCFullYear();
   return [year + 1, year, year - 1].find((candidate) => solarReturnMoment(birthMoment, candidate) <= now) ?? year - 2;
 }

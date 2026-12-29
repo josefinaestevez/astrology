@@ -9,6 +9,7 @@ import {
   isRetrograde,
   longitudeToPosition,
 } from "./ephemeris.js";
+import { assertDate } from "./checks.js";
 import { computeAnglesAndHouses } from "./houses.js";
 import { NATAL_ASPECT_ANGLES } from "./orbs.js";
 import { rankTransits, transitIntensity, transitOrb } from "./transit-rank.js";
@@ -41,6 +42,7 @@ export function findTransitAspect(lon1: number, lon2: number, planet: Planet = "
  * and timing, most important first.
  */
 export function getTransits(birthData: BirthData, now: Date = new Date()): TransitResult {
+  assertDate(now, "now");
   const birthDate = buildBirthDate(birthData);
 
   // Natal and current (transiting) positions, each marked retrograde or not
