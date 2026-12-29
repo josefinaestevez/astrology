@@ -44,7 +44,7 @@ view.aspects; // [{ planetA, planetB, aspect: { type, orb } }, …], tightest fi
 
 **Without a birth time** the chart is cast for local noon and has no houses or angles. The Moon can then be up to about 7.5° off; `dependsOnBirthTime("Moon")` tells you which results to mark as approximate.
 
-**You find the time zone.** This package doesn't turn a place into coordinates or a zone. [geo-tz](https://github.com/evansiroky/node-geo-tz) does the second on a server. A birth time without a zone throws, because reading it as UTC would give a chart that looks right and is hours off. Dates that don't exist, coordinates that aren't on Earth and a latitude without a longitude throw too, always a `RangeError`. With neither a time nor a zone, the chart is cast for noon UTC.
+**You find the time zone.** This package doesn't turn a place into coordinates or a zone. [geo-tz](https://github.com/evansiroky/node-geo-tz) does the second on a server. A birth time without a zone throws, because reading it as UTC would give a chart that looks right and is hours off. Dates that don't exist, coordinates that aren't on Earth and a latitude without a longitude throw too, always a `RangeError`, and so do years after 4000. With neither a time nor a zone, the chart is cast for noon UTC.
 
 ## The wheels
 

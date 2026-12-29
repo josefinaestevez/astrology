@@ -62,6 +62,14 @@ describe("invalid input throws a RangeError", () => {
     }
   });
 
+  it("for years so far away that Pluto would take seconds", () => {
+    expect(() => computeNatalChart({ birthDate: "9999-06-01" })).toThrow(/between the years/);
+    expect(() => getTransits(birth, new Date("-000500-01-01T00:00:00Z"))).toThrow(RangeError);
+    expect(() => computeSolarReturn(birth, 9999, null)).toThrow(RangeError);
+    expect(computeNatalChart({ birthDate: "0001-01-01", timezone: "Asia/Tokyo" }).planets).toHaveLength(10);
+    expect(computeNatalChart({ birthDate: "4000-12-01" }).planets).toHaveLength(10);
+  });
+
   it("for a longitude that isn't a number", () => {
     expect(() => longitudeToPosition("Sun", NaN)).toThrow(RangeError);
     expect(() => toZodiacDegree(Infinity)).toThrow(RangeError);
