@@ -1,8 +1,8 @@
 /**
  * How much a transit matters, for ordering the reading: how long the moving planet lingers, how central
  * the natal planet is, the aspect, and how close to exact. A slow planet on the Sun outranks a passing
- * Moon aspect even when the Moon's is tighter. Dependency-free, so readings saved earlier are ordered
- * the same way in the browser.
+ * Moon aspect even when the Moon's is tighter. Dependency-free, so it runs in the
+ * browser.
  */
 import { ASPECT_WEIGHTS, PLANET_WEIGHTS } from "./aspect-weight.js";
 import { dependsOnBirthTime } from "./time-sensitive.js";
@@ -22,10 +22,7 @@ export const TRANSIT_PLANET_WEIGHTS: Record<Planet, number> = {
   Pluto: 5,
 };
 
-/** How many transits lead the reading as its main themes. */
-export const MAIN_THEMES = 3;
-
-/** Each transit's orb limit, as src/ephemeris.ts finds them. */
+/** The widest orb a transit can have. */
 export function transitOrb(planet: Planet, type: AspectType): number {
   const base = type === "sextile" ? 2 : 3;
   return planet === "Uranus" || planet === "Neptune" || planet === "Pluto" ? Math.min(base, 2) : base;
@@ -46,7 +43,7 @@ export function transitScore(
 
 /**
  * The scores at which a transit reads as strong or moderate; below them it is mild. The badge comes from the
- * same score as the order, so a Moderate card never sits above a Strong one. For a sense of scale: the
+ * same score as the order, so a moderate transit never comes before a strong one. For a sense of scale: the
  * Sun opposite the natal Sun at 0.4° scores about 5.9, Mars square natal Mercury at 1° about 4.3, and Venus
  * trine natal Jupiter at 2° about 2.1.
  */

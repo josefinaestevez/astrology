@@ -1,4 +1,4 @@
-/** Angle helpers with no dependencies, safe to import from client components. */
+/** Angle helpers with no dependencies. */
 
 /** Wraps into [0, 360). A tiny negative input would round to 360 after adding 360, so wrap again. */
 export function normalizeDegrees(deg: number): number {
@@ -9,6 +9,12 @@ export function normalizeDegrees(deg: number): number {
 /** Forward arc from `from` to `to` along the zodiac, in [0, 360). */
 export function forwardArc(from: number, to: number): number {
   return normalizeDegrees(to - from);
+}
+
+/** The angle between two longitudes the short way round, 0–180. */
+export function separation(a: number, b: number): number {
+  const diff = Math.abs(a - b) % 360;
+  return diff > 180 ? 360 - diff : diff;
 }
 
 /** The house (1–12) containing `longitude`, given twelve cusps in zodiacal order. */

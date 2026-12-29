@@ -1,6 +1,6 @@
 /**
  * Orbs for aspects within the birth chart. Transits keep their own orbs
- * (src/ephemeris.ts: 3°, 2° for sextiles and for the outer planets).
+ * (transitOrb in src/transit-rank.ts: 3°, 2° for sextiles and for the outer planets).
  *
  * Common natal convention: the Sun and Moon (the luminaries) get wider orbs,
  * and sextiles, the weakest major aspect, a tighter one.

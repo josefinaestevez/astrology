@@ -1,5 +1,5 @@
 /**
- * The birth chart's key aspects and aspect patterns, without AI. Key aspects rank the chart's own
+ * The birth chart's key aspects and aspect patterns. Key aspects rank the chart's own
  * aspects with the shared weighting (src/aspect-weight.ts) and the birth chart orbs; patterns are
  * shapes several aspects make together. Dependency-free, so it runs in the browser from a ChartView, and
  * a solar return's own chart gets the same.
@@ -11,7 +11,7 @@ import { natalOrb } from "./orbs.js";
 import { dependsOnBirthTime } from "./time-sensitive.js";
 import { signOf } from "./zodiac.js";
 
-/** How many aspects the Key aspects list shows, at most. */
+/** How many aspects keyAspects returns, unless told otherwise. */
 export const KEY_ASPECTS = 5;
 
 /** Whether this aspect depends on a birth time the chart doesn't have (the Moon without one). */
@@ -83,8 +83,8 @@ function same<T>(values: T[]): T | undefined {
  * Finds the patterns the chart's own aspects make, in this order: grand crosses, T-squares, grand trines.
  * A T-square inside a grand cross isn't listed again. Each pattern says what its planets share: the
  * element for a grand trine, the modality for a T-square or grand cross. A pattern whose planets sit in
- * signs that don't match (near a sign's edge) shares nothing. Only aspects within PATTERN_ORB count. Stelliums are At a glance's
- * (src/overview.ts), by sign and house, not repeated here.
+ * signs that don't match (near a sign's edge) shares nothing. Only aspects within PATTERN_ORB count. Stelliums, by sign
+ * and house, are in src/overview.ts.
  */
 export function aspectPatterns(chart: Pick<ChartView, "planets" | "aspects">): AspectPattern[] {
   const planets = chart.planets.map(({ planet }) => planet);

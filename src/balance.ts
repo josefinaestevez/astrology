@@ -1,7 +1,7 @@
 /**
  * How a chart's weight falls across the four elements and three modalities: the Sun, Moon
  * and Ascendant count 2 (the Ascendant only with a birth time), the other planets 1. Dependency-free,
- * so it runs in the browser from a ChartView and saved readings get it too.
+ * so it runs in the browser from a ChartView.
  */
 import type { ChartView, Planet, ZodiacSign } from "./types.js";
 import { signOf, ZODIAC_SIGNS } from "./zodiac.js";

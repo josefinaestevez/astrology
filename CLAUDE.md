@@ -55,4 +55,4 @@ This repo follows `project-template` (`core/`) and its npm package pattern, not 
 
 - `ci.yml` (job `ci`) and `release.yml` are the ones from `@josefinaestevez/auth`. The bot-opened Version Packages PR gets no CI, so the repo's settings are applied with `apply-repo-settings.sh josefinaestevez/astrology --checks none --allow-actions-prs`.
 - `dependabot.yml` also covers `fixtures/next-app`; `.gitignore` and `.prettierignore` add build output.
-- `engines.node` is a minimum (`>=22`) for the apps that install it, not the template's `26.x`.
+- `engines.node` is a minimum (`>=22`) for the apps that install it, not the template's `26.x`. The `node-minimum` job in `ci.yml` runs the tests on it; change both together.

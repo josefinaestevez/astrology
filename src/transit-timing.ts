@@ -5,6 +5,8 @@
  * retrograde or about to turn, which makes a transit linger or come back. Server-side only (ephemeris).
  */
 import type { AspectType, Planet, TransitTiming } from "./types.js";
+import { separation } from "./angles.js";
+import { NATAL_ASPECT_ANGLES } from "./orbs.js";
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -35,21 +37,8 @@ const STATION_WINDOW: Partial<Record<Planet, number>> = {
   Pluto: 10 * DAY,
 };
 
-const ASPECT_ANGLES: Record<AspectType, number> = {
-  conjunction: 0,
-  sextile: 60,
-  square: 90,
-  trine: 120,
-  opposition: 180,
-};
-
 /** Within this many degrees a pass counts as exact; a closer approach that turns back is only "closest". */
 const EXACT_ORB = 0.1;
-
-function arc(a: number, b: number) {
-  const diff = Math.abs(a - b) % 360;
-  return diff > 180 ? 360 - diff : diff;
-}
 
 /** Signed motion from `a` to `b` in degrees, the short way round. */
 function motion(a: number, b: number) {
@@ -70,7 +59,8 @@ export function transitTiming(
 ): TransitTiming {
   const { step, range } = SEARCH[planet];
   const t0 = now.getTime();
-  const orbAt = (t: number) => Math.abs(arc(longitudeAt(new Date(t)), natalLongitude) - ASPECT_ANGLES[type]);
+  const orbAt = (t: number) =>
+    Math.abs(separation(longitudeAt(new Date(t)), natalLongitude) - NATAL_ASPECT_ANGLES[type]);
 
   // Samples from today outward each way, stopping where the aspect leaves its orb. A bound is known
   // only when it leaves within the range; it is then narrowed to the minute between the last sample in

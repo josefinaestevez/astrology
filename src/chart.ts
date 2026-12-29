@@ -25,6 +25,7 @@ import {
   isRetrograde,
   longitudeToPosition,
 } from "./ephemeris.js";
+import { separation } from "./angles.js";
 import { assertDate } from "./checks.js";
 import { computeAnglesAndHouses, normalizeDegrees } from "./houses.js";
 import { northNode } from "./nodes.js";
@@ -45,8 +46,7 @@ export function findNodeContacts(planets: { planet: Planet; longitude: number }[
   const contacts: NodeContact[] = [];
   for (const { planet, longitude } of planets) {
     for (const [node, nodeLongitude] of nodes) {
-      const diff = Math.abs(longitude - nodeLongitude) % 360;
-      const orb = Math.min(diff, 360 - diff);
+      const orb = separation(longitude, nodeLongitude);
       if (orb <= NODE_ORB) {
         contacts.push({
           id: `${planet}-conjunction-${node}`,
@@ -101,7 +101,7 @@ export function castChart(moment: Date, place: { lat: number; lon: number } | nu
 
 /**
  * Casts the natal chart with every house system and both node conventions,
- * so the client can switch settings without another request (see
+ * so an app can switch settings without calculating again (see
  * src/view.ts). Angles and houses need both the birth time and the
  * birthplace timezone and coordinates; without them only planets, nodes and
  * aspects are returned (planets for local noon, as in the transits view).
