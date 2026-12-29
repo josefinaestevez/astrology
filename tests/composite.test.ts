@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { aspectPatterns } from "../src/aspect-patterns.js";
 import { compositeAspects, compositeChart, nearMidpoint } from "../src/composite.js";
 import { computeNatalChart } from "../src/chart.js";
 import { forwardArc, houseOf } from "../src/angles.js";
-import { chartView, HOUSE_SYSTEM_IDS } from "../src/view.js";
+import { chartView, DEFAULT_SETTINGS, HOUSE_SYSTEM_IDS } from "../src/view.js";
 import type { BirthData, ChartSettings, ChartView, NatalPlanet, Planet } from "../src/types.js";
 
 const settings: ChartSettings = { houseSystem: "placidus", nodeType: "true" };
@@ -214,5 +215,16 @@ describe("compositeChart", () => {
     const fallback: ChartView = { ...b, houses: { ...b.houses!, system: "whole-sign", fallback: true } };
     const { houses } = compositeChart(a, fallback);
     expect(houses).toMatchObject({ requested: "placidus", system: "whole-sign", fallback: true });
+  });
+});
+
+describe("the composite's patterns", () => {
+  it("don't depend on whose chart comes first, when two versions of a pattern are equally tight", () => {
+    const place = { timezone: "Europe/Berlin", lat: 52.52, lon: 13.405 };
+    const a = chartView(computeNatalChart({ birthDate: "2000-04-26", birthTime: "09:27", ...place }), DEFAULT_SETTINGS);
+    const b = chartView(computeNatalChart({ birthDate: "1970-04-27", birthTime: "00:38", ...place }), DEFAULT_SETTINGS);
+    const patterns = aspectPatterns(compositeChart(a, b));
+    expect(patterns).not.toHaveLength(0);
+    expect(aspectPatterns(compositeChart(b, a))).toEqual(patterns);
   });
 });
