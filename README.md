@@ -106,7 +106,7 @@ If you need more bodies, more house systems or Vedic methods, look at [caelus](h
 - **astronomy-engine instead of Swiss Ephemeris.** Swiss Ephemeris is the standard, but it is AGPL or paid, and that would pass on to every app using this package. The cost is some precision: planets differ by up to 11″ in the reference charts, far below what a chart shows. House systems and lunar nodes are calculated here.
 - **Expected values come from outside.** The reference tests hold Swiss Ephemeris output copied by hand and never regenerated from this code, so a mistake in the calculations can't also be in the expected values. Adding a chart is slower that way.
 - **One chart, many views.** `computeNatalChart` works out every house system and both nodes at once, and `chartView` picks from them. The chart is a bigger object, but a page can switch house systems with no request and without loading the ephemeris.
-- **Errors instead of guesses.** Input that can't be right throws a `RangeError`, because a wrong chart looks as good as a right one. Apps have to handle the error.
+- **Errors instead of guesses.** Dates, times, zones and coordinates that can't be right throw a `RangeError`, because a wrong chart looks as good as a right one. Apps have to handle the error. The exception is clock changes: a time the clocks skipped moves forward by the gap, and a repeated one is read as the earlier of the two.
 - **Colours as SVG attributes.** The wheels take CSS variables through `fill` and `stroke`, never inline `style`, so they work under a strict Content Security Policy.
 
 ## Development
