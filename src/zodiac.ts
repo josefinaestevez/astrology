@@ -18,4 +18,7 @@ export const ZODIAC_SIGNS: ZodiacSign[] = [
 ];
 
 /** The sign a longitude is in. Never rounded: 29°59′59″ Pisces is still Pisces. */
-export const signOf = (longitude: number): ZodiacSign => ZODIAC_SIGNS[Math.floor(normalizeDegrees(longitude) / 30)];
+export function signOf(longitude: number): ZodiacSign {
+  if (!Number.isFinite(longitude)) throw new RangeError(`Not a longitude: ${longitude}`);
+  return ZODIAC_SIGNS[Math.floor(normalizeDegrees(longitude) / 30)];
+}

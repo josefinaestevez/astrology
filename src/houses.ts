@@ -8,6 +8,7 @@
 import * as Astronomy from "astronomy-engine";
 import type { HouseSystem, NatalHouses } from "./types.js";
 import { forwardArc, houseOf, normalizeDegrees } from "./angles.js";
+import { assertDate, assertPlace } from "./checks.js";
 import { HOUSE_SYSTEM_IDS } from "./view.js";
 
 export { forwardArc, houseOf, normalizeDegrees };
@@ -261,13 +262,6 @@ export function houseCusps(system: HouseSystem, ramcDeg: number, obliquity: numb
  */
 export const MAX_LATITUDE = 89.9;
 
-/** Throws a RangeError for coordinates that aren't on Earth, NaN included. */
-export function assertPlace(latitude: number, longitude: number): void {
-  if (!(Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180)) {
-    throw new RangeError(`Not a place on Earth: latitude ${latitude}, longitude ${longitude}`);
-  }
-}
-
 export interface AnglesAndHouses {
   ascendant: number;
   midheaven: number;
@@ -280,6 +274,7 @@ export interface AnglesAndHouses {
  * circles) falls back to Whole Sign and is marked as such.
  */
 export function computeAnglesAndHouses(date: Date, latitude: number, longitude: number): AnglesAndHouses {
+  assertDate(date, "date");
   assertPlace(latitude, longitude);
   const lat = Math.max(-MAX_LATITUDE, Math.min(MAX_LATITUDE, latitude));
   const obliquity = trueObliquity(date);

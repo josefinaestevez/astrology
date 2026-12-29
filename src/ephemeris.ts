@@ -6,8 +6,10 @@
  */
 import * as Astronomy from "astronomy-engine";
 import type { BirthData, Planet, PlanetPosition } from "./types.js";
+import { normalizeDegrees } from "./angles.js";
+import { assertDate, assertPlace } from "./checks.js";
 import { zonedTimeToUtc } from "./timezone.js";
-import { ZODIAC_SIGNS } from "./zodiac.js";
+import { signOf } from "./zodiac.js";
 
 // Map from our Planet type to astronomy-engine Body enum
 export const PLANET_TO_BODY: Record<Planet, Astronomy.Body> = {
@@ -42,6 +44,7 @@ export const TRANSIT_PLANETS: Planet[] = [
 
 /** Apparent geocentric ecliptic longitude, relative to the true equinox of date. */
 export function getEclipticLongitude(body: Astronomy.Body, date: Date): number {
+  assertDate(date, "date");
   const vector = Astronomy.GeoVector(body, date, true);
   return Astronomy.Ecliptic(vector).elon;
 }
@@ -50,16 +53,11 @@ export function getEclipticLongitude(body: Astronomy.Body, date: Date): number {
 export const planetLongitude = (planet: Planet, date: Date): number =>
   getEclipticLongitude(PLANET_TO_BODY[planet], date);
 
-/** A longitude as a sign and the degree within it. */
+/** A longitude (any number of degrees, brought into 0–360) as a sign and the degree within it. */
 export function longitudeToPosition(planet: Planet, longitude: number): PlanetPosition {
-  const signIndex = Math.floor(longitude / 30);
-  const degreeInSign = longitude % 30;
-  return {
-    planet,
-    longitude,
-    sign: ZODIAC_SIGNS[signIndex],
-    degreeInSign,
-  };
+  const sign = signOf(longitude);
+  const normalized = normalizeDegrees(longitude);
+  return { planet, longitude: normalized, sign, degreeInSign: normalized % 30 };
 }
 
 const RETROGRADE_STEP_MS = 6 * 3_600_000;
@@ -95,11 +93,14 @@ function isCalendarDate(date: string): boolean {
  * - Without one: local noon at the birthplace (noon UTC without a zone).
  *
  * Throws a RangeError for a date or time that doesn't exist or an unknown zone, and for a birth time
- * without a zone: reading it as UTC would give a chart that looks right and is hours off.
+ * without a zone: reading it as UTC would give a chart that looks right and is hours off. Every
+ * calculation from birth data starts here, so it checks the coordinates too, also when they won't be used.
  */
-export function buildBirthDate({ birthDate, birthTime, timezone }: BirthData): Date {
+export function buildBirthDate({ birthDate, birthTime, timezone, lat, lon }: BirthData): Date {
   if (!isCalendarDate(birthDate)) throw new RangeError(`birthDate must be a real "YYYY-MM-DD" date: ${birthDate}`);
   if (birthTime && !TIME.test(birthTime)) throw new RangeError(`birthTime must be "HH:MM", 24 hours: ${birthTime}`);
   if (birthTime && !timezone) throw new RangeError('birthTime needs a timezone, e.g. "Europe/Madrid" (or "UTC")');
+  if ((lat == null) !== (lon == null)) throw new RangeError("lat and lon go together: give both or neither");
+  if (lat != null && lon != null) assertPlace(lat, lon);
   return zonedTimeToUtc(birthDate, birthTime || "12:00", timezone || "UTC");
 }

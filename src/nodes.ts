@@ -15,10 +15,12 @@
 import * as Astronomy from "astronomy-engine";
 import type { NodeType } from "./types.js";
 import { normalizeDegrees } from "./angles.js";
+import { assertDate } from "./checks.js";
 
 const DAYS_PER_CENTURY = 36_525;
 
 export function meanNode(date: Date): number {
+  assertDate(date, "date");
   const time = Astronomy.MakeTime(date);
   const t = time.tt / DAYS_PER_CENTURY;
   const omega = 125.0445479 - 1934.1362891 * t + 0.0020754 * t ** 2 + t ** 3 / 467_441 - t ** 4 / 60_616_000;
@@ -27,6 +29,7 @@ export function meanNode(date: Date): number {
 }
 
 export function trueNode(date: Date): number {
+  assertDate(date, "date");
   const state = Astronomy.GeoMoonState(date);
   // Direction of the Moon's orbital angular momentum, in J2000 equatorial axes.
   const h = new Astronomy.Vector(
