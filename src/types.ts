@@ -127,7 +127,7 @@ export interface NodeContact {
   orb: number;
 }
 
-/** One node convention as computed on the server: longitudes and contacts. */
+/** One node convention as calculated: longitudes and contacts. */
 export interface NodeLongitudes {
   north: number;
   south: number;

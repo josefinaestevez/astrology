@@ -1,7 +1,7 @@
 /**
  * The composite chart: the relationship read as one chart, from the midpoints of two people's
- * positions. Built from the two charts as shown (src/view.ts), so it follows the reader's
- * settings and saved comparisons get it too. Dependency-free (no astronomy-engine), so it runs in the
+ * positions. Built from the two charts as shown (src/view.ts), so it follows their
+ * settings. Dependency-free (no astronomy-engine), so it runs in the
  * browser.
  *
  * - Each planet sits at the near midpoint of its two positions: halfway along the shorter arc between

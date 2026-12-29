@@ -4,13 +4,8 @@
  * (src/composite.ts) find aspects the same way.
  */
 import type { AspectType, NatalAspect, Planet } from "./types.js";
+import { separation } from "./angles.js";
 import { NATAL_ASPECT_ANGLES, natalOrb } from "./orbs.js";
-
-/** The angle between two longitudes (0–360), 0–180. */
-function separation(a: number, b: number) {
-  const diff = Math.abs(a - b);
-  return diff > 180 ? 360 - diff : diff;
-}
 
 /**
  * The aspect between two planets, or null: with the birth chart orbs by default, or others (a

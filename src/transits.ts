@@ -9,18 +9,12 @@ import {
   isRetrograde,
   longitudeToPosition,
 } from "./ephemeris.js";
+import { separation } from "./angles.js";
 import { assertDate } from "./checks.js";
 import { computeAnglesAndHouses } from "./houses.js";
 import { NATAL_ASPECT_ANGLES } from "./orbs.js";
 import { rankTransits, transitIntensity, transitOrb } from "./transit-rank.js";
 import { transitTiming } from "./transit-timing.js";
-
-/** The angle between two longitudes, 0–180. */
-function separation(lon1: number, lon2: number): number {
-  let diff = Math.abs(lon1 - lon2);
-  if (diff > 180) diff = 360 - diff;
-  return diff;
-}
 
 /**
  * The transit's aspect, if any, within the orbs of `planet`, the transiting planet (the Sun's by default).

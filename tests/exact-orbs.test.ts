@@ -27,4 +27,11 @@ describe("orbs", () => {
       "Mars-square-Jupiter",
     ]);
   });
+
+  it("are the same for a longitude a whole turn further", () => {
+    const moon = { planet: "Moon", longitude: 5 } as const;
+    expect(findNatalAspects([{ planet: "Sun", longitude: 725 }, moon])).toEqual(
+      findNatalAspects([{ planet: "Sun", longitude: 5 }, moon])
+    );
+  });
 });

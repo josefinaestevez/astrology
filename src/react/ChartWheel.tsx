@@ -37,7 +37,7 @@ export function ChartWheel({
   ...svg
 }: WheelProps & {
   chart: ChartView;
-  /** Whether to draw the lunar nodes: the composite chart leaves them out, as its lists do. */
+  /** Whether to draw the lunar nodes: leave them out for a composite chart, for example. */
   nodes?: boolean;
 }) {
   const left = chart.angles?.ascendant ?? 0;

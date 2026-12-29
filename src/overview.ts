@@ -1,7 +1,7 @@
 /**
  * What stands out in a birth chart at a glance: the Big Three, the chart ruler, stelliums and
  * the hemisphere emphasis. The element and modality balance is src/balance.ts. Dependency-free,
- * so it runs in the browser from a ChartView and saved readings get it too.
+ * so it runs in the browser from a ChartView.
  */
 import type { ChartView, Planet, ZodiacSign } from "./types.js";
 import { signOf, ZODIAC_SIGNS } from "./zodiac.js";
