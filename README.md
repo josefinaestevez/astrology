@@ -11,6 +11,13 @@ Birth charts, transits, solar returns, synastry and composite charts in TypeScri
 
 It is the engine of [Marea Astrology](https://mareaastrology.com/), taken out so others can use it.
 
+## Stack
+
+- TypeScript (strict), built with tsup to ES modules and type declarations
+- astronomy-engine for planet positions, the only dependency
+- React 19 and plain SVG for the wheels, optional
+- Vitest for tests, Changesets for versions, GitHub Actions to publish to npm
+
 ## Install
 
 ```bash
@@ -94,19 +101,38 @@ Astrologers disagree on these, so check that they suit you:
 
 If you need more bodies, more house systems or Vedic methods, look at [caelus](https://www.npmjs.com/package/caelus), also MIT.
 
+## Technical decisions
+
+- **astronomy-engine instead of Swiss Ephemeris.** Swiss Ephemeris is the standard, but it is AGPL or paid, and that would pass on to every app using this package. The cost is some precision: planets differ by up to 11″ in the reference charts, far below what a chart shows. House systems and lunar nodes are calculated here.
+- **Expected values come from outside.** The reference tests hold Swiss Ephemeris output copied by hand and never regenerated from this code, so a mistake in the calculations can't also be in the expected values. Adding a chart is slower that way.
+- **One chart, many views.** `computeNatalChart` works out every house system and both nodes at once, and `chartView` picks from them. The chart is a bigger object, but a page can switch house systems with no request and without loading the ephemeris.
+- **Errors instead of guesses.** Input that can't be right throws a `RangeError`, because a wrong chart looks as good as a right one. Apps have to handle the error.
+- **Colours as SVG attributes.** The wheels take CSS variables through `fill` and `stroke`, never inline `style`, so they work under a strict Content Security Policy.
+
 ## Development
 
-You need the Node version in `.nvmrc`.
+You need the Node version in `.nvmrc` to work on it. Apps can use Node 22 or later.
 
 ```bash
 npm install
-npm test               # vitest
+npm test               # vitest; npm run test:coverage also checks the minimum coverage
 npm run lint
+npm run format:check   # npm run format fixes
 npm run typecheck
-npm run check:package  # packs it and builds a Next.js app with the result
+npm run build          # dist/
+npm run check:package  # packs it and builds a Next.js app with the result (needs network)
 ```
 
-Every change to the package needs a changeset (`npm run changeset`).
+CI runs all of these on every pull request, and the tests again on Node 22. Every change to the package needs a changeset (`npm run changeset`); merging the "Version Packages" pull request publishes it.
+
+```
+src/                The calculations; src/index.ts is the main entry
+src/react/          The wheels; src/react.ts is their entry
+tests/              Vitest tests, with the Swiss Ephemeris reference charts
+fixtures/next-app/  The Next.js app that check:package builds
+scripts/            check-package.sh
+docs/               Wheel image and the codebase audit
+```
 
 ## License
 
