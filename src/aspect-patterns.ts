@@ -7,9 +7,9 @@
 import type { AspectType, ChartView, NatalAspect, Planet } from "./types.js";
 import { aspectWeight, isGenerational } from "./aspect-weight.js";
 import { signElement, signModality, type Element, type Modality } from "./balance.js";
-import { toZodiacDegree } from "./format.js";
 import { natalOrb } from "./orbs.js";
 import { dependsOnBirthTime } from "./time-sensitive.js";
+import { signOf } from "./zodiac.js";
 
 /** How many aspects the Key aspects list shows, at most. */
 export const KEY_ASPECTS = 5;
@@ -88,7 +88,7 @@ function same<T>(values: T[]): T | undefined {
  */
 export function aspectPatterns(chart: Pick<ChartView, "planets" | "aspects">): AspectPattern[] {
   const planets = chart.planets.map(({ planet }) => planet);
-  const signs = new Map(chart.planets.map(({ planet, longitude }) => [planet, toZodiacDegree(longitude).sign]));
+  const signs = new Map(chart.planets.map(({ planet, longitude }) => [planet, signOf(longitude)]));
   const found = new Map<string, { type: AspectType; orb: number }>();
   const pair = (a: Planet, b: Planet) => [a, b].sort().join("|");
   for (const { planetA, planetB, aspect } of chart.aspects) found.set(pair(planetA, planetB), aspect);

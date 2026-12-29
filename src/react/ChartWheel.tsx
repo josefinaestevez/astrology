@@ -166,7 +166,7 @@ export function ChartWheel({
             >
               {body.symbol}
             </text>
-            {/* The degree in its sign as the lists round it, and ℞ when retrograde, just inside the glyph. A
+            {/* The whole degree in its sign, as toZodiacDegree gives it, and ℞ when retrograde, just inside the glyph. A
                 halo in the surface colour keeps cusp and axis lines from running through it. */}
             <text
               x={degree.x}
