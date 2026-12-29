@@ -56,7 +56,7 @@ export { dependsOnBirthTime } from "./time-sensitive.js";
 
 // Transits
 export { getTransits } from "./transits.js";
-export { rankTransits, transitIntensity, transitOrb } from "./transit-rank.js";
+export { rankTransits, transitIntensity, transitOrb, transitScore, TRANSIT_PLANET_WEIGHTS } from "./transit-rank.js";
 export { nextToTurnExact } from "./next-exact.js";
 
 // Solar return, synastry and composite
@@ -79,7 +79,14 @@ export {
 } from "./angle-contacts.js";
 
 // Positions, dates and formatting
-export { buildBirthDate, isRetrograde, longitudeToPosition, planetLongitude } from "./ephemeris.js";
+export {
+  buildBirthDate,
+  isRetrograde,
+  longitudeToPosition,
+  planetLongitude,
+  NATAL_PLANETS,
+  TRANSIT_PLANETS,
+} from "./ephemeris.js";
 export { zonedTimeToUtc } from "./timezone.js";
 export { forwardArc, houseOf, normalizeDegrees } from "./angles.js";
 export { formatDegree, formatOrb, toZodiacDegree, type ZodiacDegree } from "./format.js";
