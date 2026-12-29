@@ -56,16 +56,16 @@ import { ChartWheel } from "@josefinaestevez/astrology/react";
 
 `BiWheel` draws two charts on one wheel (`inner`, `outer` and the `aspects` between them), for transits, solar returns and synastry. Both render on the server, take any `<svg>` attribute (`className`, `width`…), and need a `label`. To a screen reader the wheel is one image, so give the positions as text too.
 
-They fit light and dark pages: the text colours have at least 4.5:1 contrast on both. They follow the page's [`color-scheme`](https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme), so a dark page needs `color-scheme: dark` (or `light dark`). Set CSS variables to change the colours:
+They fit light and dark pages: the default text colours mix in your page's own, so they have at least 4.5:1 contrast on white and on near-black. Set CSS variables to change the colours:
 
-| Variable                                                                  | Default                               | Used for                                                                                    |
-| ------------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `--astrology-text`                                                        | `currentColor`                        | Planets and angles                                                                          |
-| `--astrology-surface`                                                     | `Canvas`                              | The background behind the glyphs; set it if your page isn't the browser's own white or dark |
-| `--astrology-accent`                                                      | `#6b8790`; darker or lighter for text | Rings, house lines, the outer chart                                                         |
-| `--astrology-muted`                                                       | `#6b6b6b` on light, `#9a9a9a` on dark | House numbers and degrees                                                                   |
-| `--astrology-conjunction`, `-sextile`, `-square`, `-trine`, `-opposition` | one hue each                          | Aspect lines                                                                                |
-| `--astrology-fire`, `-earth`, `-air`, `-water`                            | one hue each                          | Sign glyphs                                                                                 |
+| Variable                                                                  | Default        | Used for                                                                                    |
+| ------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------- |
+| `--astrology-text`                                                        | `currentColor` | Planets and angles                                                                          |
+| `--astrology-surface`                                                     | `Canvas`       | The background behind the glyphs; set it if your page isn't the browser's own white or dark |
+| `--astrology-accent`                                                      | `#6b8790`      | Rings, house lines, the outer chart                                                         |
+| `--astrology-muted`                                                       | `#7f7f7f`      | House numbers and degrees                                                                   |
+| `--astrology-conjunction`, `-sextile`, `-square`, `-trine`, `-opposition` | one hue each   | Aspect lines                                                                                |
+| `--astrology-fire`, `-earth`, `-air`, `-water`                            | one hue each   | Sign glyphs                                                                                 |
 
 The signs and planets are text characters, so they use the page's font. Not every device has a font with all of them; if yours must look the same everywhere, load one that does, such as Noto Sans Symbols.
 

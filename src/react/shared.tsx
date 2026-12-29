@@ -9,21 +9,26 @@ export const C = SIZE / 2;
 export const R_OUTER = 192;
 export const R_SIGNS = 162; // inner edge of the zodiac ring
 
+const TEXT = "var(--astrology-text, currentColor)";
+
+/**
+ * A default colour for text. No single colour reads well on both light and dark pages, so a fifth of the
+ * page's own text colour is mixed in, which darkens it on one and lightens it on the other: at least 4.5:1
+ * on white and near-black. A browser without `color-mix()` inherits the svg's fill, the text colour.
+ */
+const forText = (variable: string, colour: string) => `var(${variable}, color-mix(in srgb, ${colour} 80%, ${TEXT}))`;
+
 /**
  * Colours, each a CSS variable with a fallback. They are set as SVG attributes rather than `style`, so
  * a strict Content-Security-Policy doesn't block them.
- *
- * Text defaults differ on light and dark pages, since no single colour reads well on both: `light-dark()`
- * follows the page's `color-scheme`, as `Canvas` does. Only fills use it, because a browser without it
- * (before mid-2024) falls back to black text, but would draw no line at all.
  */
 export const PAINT = {
-  text: "var(--astrology-text, currentColor)",
-  muted: "var(--astrology-muted, light-dark(#6b6b6b, #9a9a9a))",
+  text: TEXT,
+  muted: forText("--astrology-muted", "#7f7f7f"),
   /** Lines and tints. */
   accent: "var(--astrology-accent, #6b8790)",
   /** The same colour as text: the outer chart's glyphs. */
-  accentText: "var(--astrology-accent, light-dark(#4f6b74, #8fabb4))",
+  accentText: forText("--astrology-accent", "#6b8790"),
   surface: "var(--astrology-surface, Canvas)",
 } as const;
 
@@ -37,10 +42,10 @@ export const ASPECT_PAINT: Record<AspectType, string> = {
 
 /** Fire, earth, air, water. */
 export const ELEMENT_PAINT = [
-  "var(--astrology-fire, light-dark(#b0501f, #e07f4f))",
-  "var(--astrology-earth, light-dark(#5f7029, #98ad55))",
-  "var(--astrology-air, light-dark(#55697f, #94a8c0))",
-  "var(--astrology-water, light-dark(#336ba3, #6ba3dc))",
+  forText("--astrology-fire", "#c9622f"),
+  forText("--astrology-earth", "#788c3c"),
+  forText("--astrology-air", "#7488a0"),
+  forText("--astrology-water", "#4a82ba"),
 ];
 
 /** What every wheel takes: a text alternative and anything else an `<svg>` does. */
